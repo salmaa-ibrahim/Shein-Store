@@ -5,6 +5,7 @@ import "./CatalogPage.css";
 import { readStoreData } from "../../utils/storeData";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import CategoryCard from "../../components/CategoryCard/CategoryCard";
+import StoreBanner from "../../components/StoreBanner/StoreBanner";
 
 const readStore = readStoreData;
 
@@ -130,10 +131,10 @@ export default function CatalogPage({ mode = "products" }) {
     mode === "categories"
       ? "Explore clothing, homewear, shoes, bags and accessories."
       : filter === "new-arrivals"
-      ? "Be the first to discover the newest SHEIN styles."
+      ? "Be the first to discover the newest She In styles."
       : categoryName
       ? categoryDescription
-      : "Find your next favourite pieces from the SHEIN collection.";
+      : "Find your next favourite pieces from the She In collection.";
 
   const showCategoryBanner =
     mode === "products" &&
@@ -149,102 +150,50 @@ export default function CatalogPage({ mode = "products" }) {
         <span>{heading}</span>
       </div>
 
-      {/* Fresh Styles, Just In Hero Banner */}
+      {/* New Arrivals Banner */}
       {mode === "products" && filter === "new-arrivals" && (
-        <section className="new-arrivals-hero" aria-label="Fresh Styles, Just In">
-          {(data.newArrivalsBannerDesktop || data.newArrivalsBannerMobile) && (
-            <picture className="new-arrivals-hero-picture">
-              {data.newArrivalsBannerMobile && (
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={data.newArrivalsBannerMobile}
-                />
-              )}
-              <img
-                src={data.newArrivalsBannerDesktop || data.newArrivalsBannerMobile}
-                alt="Fresh Styles, Just In"
-                className="new-arrivals-hero-image"
-              />
-            </picture>
-          )}
-          <div className="new-arrivals-hero-overlay" />
-          <div className="new-arrivals-hero-content">
-            <span className="new-arrivals-hero-eyebrow">SHEIN · NEW COLLECTION</span>
-            <h1>Fresh Styles, Just In</h1>
-            <p>Discover the latest pieces, handpicked to refresh your everyday style.</p>
-          </div>
-        </section>
+        <StoreBanner
+          className="catalog-page-banner"
+          desktopImage={data.newArrivalsBannerDesktop}
+          mobileImage={data.newArrivalsBannerMobile || data.newArrivalsBannerDesktop}
+          eyebrow="SHEIN · NEW COLLECTION"
+          title="Fresh Styles, Just In"
+          description="Discover the latest pieces, handpicked to refresh your everyday style."
+          alt="Fresh Styles, Just In"
+        />
       )}
 
-      {/* Category Full-Width Hero Banner */}
+      {/* Category Banner */}
       {showCategoryBanner && (
-        <section className="catalog-category-hero">
-          {desktopBanner ? (
-            <picture className="catalog-category-hero-picture">
-              {mobileBanner && (
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={mobileBanner}
-                />
-              )}
-
-              <img
-                src={desktopBanner}
-                alt={activeCategory.name}
-                className="catalog-category-hero-image"
-              />
-            </picture>
-          ) : (
-            <div className="catalog-category-hero-placeholder" />
-          )}
-
-          <div className="catalog-category-hero-overlay" />
-
-          <div className="catalog-category-hero-content">
-            <span className="catalog-category-hero-eyebrow">
-              SHEIN COLLECTION
-            </span>
-
-            <h1>{activeCategory.name}</h1>
-
-            <p>{categoryDescription}</p>
-          </div>
-        </section>
+        <StoreBanner
+          className="catalog-page-banner"
+          desktopImage={desktopBanner}
+          mobileImage={mobileBanner || desktopBanner}
+          eyebrow="SHEIN COLLECTION"
+          title={activeCategory.name}
+          description={categoryDescription}
+          alt={`${activeCategory.name} collection`}
+        />
       )}
 
-      {/* Dedicated Shop All Banner */}
-{showShopAllNavigation &&
-  (data.shopAllBannerDesktop || data.shopAllBannerMobile) && (
-    <section className="shop-all-hero" aria-label="Shop All banner">
-      <picture className="shop-all-hero-picture">
-        {data.shopAllBannerMobile && (
-          <source
-            media="(max-width: 767px)"
-            srcSet={data.shopAllBannerMobile}
+      {/* Shop All Banner */}
+      {showShopAllNavigation &&
+        (data.shopAllBannerDesktop || data.shopAllBannerMobile) && (
+          <StoreBanner
+            className="catalog-page-banner"
+            desktopImage={data.shopAllBannerDesktop}
+            mobileImage={data.shopAllBannerMobile || data.shopAllBannerDesktop}
+            eyebrow="SHEIN COLLECTION"
+            title="Shop All"
+            description="Find your next favourite pieces from the SHEIN collection."
+            alt="Shop All collection"
           />
         )}
 
-        <img
-          src={data.shopAllBannerDesktop || data.shopAllBannerMobile}
-          alt="Shop All collection"
-          className="shop-all-hero-image"
-        />
-      </picture>
-
-      <div className="shop-all-hero-overlay" />
-
-      <div className="shop-all-hero-content">
-        <span className="shop-all-hero-eyebrow">SHEIN COLLECTION</span>
-        <h1>Shop All</h1>
-        <p>
-          Find your next favourite pieces from the SHEIN collection.
-        </p>
-      </div>
-    </section>
-  )}
-
       {/* Regular Page Heading */}
-      {!showCategoryBanner && !(mode === "products" && filter === "new-arrivals") && (
+      {!showCategoryBanner &&
+        !(mode === "products" && filter === "new-arrivals") &&
+        !(showShopAllNavigation && (data.shopAllBannerDesktop || data.shopAllBannerMobile)) && (
         <header className="catalog-heading">
           <h1>{heading}</h1>
           <p>{intro}</p>
@@ -356,7 +305,7 @@ export default function CatalogPage({ mode = "products" }) {
                 <h2>More to Explore</h2>
 
                 <p>
-                  Explore more SHEIN collections and complete your look.
+                  Explore more She In collections and complete your look.
                 </p>
               </header>
 
