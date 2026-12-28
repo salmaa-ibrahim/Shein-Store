@@ -367,6 +367,7 @@
   }
 
   .store-header {
+    position: sticky;
     box-sizing: border-box;
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -376,7 +377,7 @@
     height: 58px !important;
     min-height: 58px;
     padding: 0 10px;
-    gap: 7px;
+    gap: 0;
     overflow: visible;
   }
 
@@ -388,7 +389,7 @@
     flex: 0 0 auto !important;
     width: auto;
     min-width: 0;
-    max-width: none;
+    max-width: 62px;
     overflow: visible;
     white-space: nowrap;
     font-size: 13px;
@@ -409,15 +410,20 @@
     object-fit: contain;
   }
 
+  /* Keep navigation exactly centered in the viewport. */
   .store-header nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     order: 2 !important;
     display: flex !important;
-    flex: 1 1 auto !important;
+    flex: 0 0 auto !important;
     align-items: center;
     justify-content: center;
-    width: auto;
+    width: max-content;
     min-width: 0;
-    gap: clamp(6px, 2vw, 11px);
+    gap: clamp(5px, 1.7vw, 9px);
     padding: 0 !important;
     margin: 0;
     border: 0 !important;
@@ -427,15 +433,16 @@
 
   .store-header nav a {
     flex: 0 0 auto;
-    font-size: clamp(9px, 2.65vw, 11px);
+    font-size: clamp(9px, 2.55vw, 10.5px);
     line-height: 1;
-    letter-spacing: -.2px;
+    letter-spacing: -.25px;
   }
 
   .store-header nav .store-contact-link {
     display: none !important;
   }
 
+  /* Tighter spacing between search, cart and account icons. */
   .store-header-actions {
     order: 3 !important;
     display: flex !important;
@@ -445,20 +452,19 @@
     width: auto !important;
     max-width: none;
     min-width: 0;
-    gap: 2px;
+    gap: 0 !important;
     margin: 0;
     padding: 0;
   }
 
-  /* Remove the old form underline that created stray horizontal lines. */
   .store-header-actions .store-search {
     position: relative;
     display: flex;
-    flex: 0 0 30px;
+    flex: 0 0 27px;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    min-width: 30px;
+    width: 27px;
+    min-width: 27px;
     max-width: none;
     margin: 0;
     padding: 0;
@@ -468,15 +474,15 @@
 
   .store-search-toggle {
     display: flex;
-    flex: 0 0 30px;
-    width: 30px;
-    height: 34px;
-    padding: 5px;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 32px;
+    padding: 4px;
   }
 
   .store-search-toggle svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 
   .store-search-input {
@@ -485,8 +491,8 @@
 
   .store-header-actions .store-search.is-open {
     position: relative;
-    flex-basis: 30px;
-    width: 30px;
+    flex-basis: 27px;
+    width: 27px;
   }
 
   .store-search.is-open .store-search-input {
@@ -514,29 +520,29 @@
   }
 
   .store-cart {
-    flex: 0 0 31px;
-    width: 31px;
-    height: 34px;
-    padding: 4px;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 32px;
+    padding: 3px;
   }
 
   .store-cart svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 
   .store-account-wrap {
-    flex: 0 0 auto;
+    flex: 0 0 27px;
   }
 
   .store-account-button {
-    width: 31px;
-    height: 34px;
+    width: 27px;
+    height: 32px;
   }
 
   .store-account-button svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 
   .store-account-menu {
@@ -550,40 +556,28 @@
   .store-header {
     padding-right: 7px;
     padding-left: 7px;
-    gap: 4px;
   }
 
   .store-logo {
-    font-size: 12px;
+    font-size: 11px;
+    max-width: 48px;
   }
 
   .store-header nav {
-    gap: 5px;
+    gap: 4px;
   }
 
   .store-header nav a {
-    font-size: 8.5px;
+    font-size: 8px;
   }
 
-  .store-header-actions {
-    gap: 0;
-  }
-
+  .store-header-actions .store-search,
+  .store-search-toggle,
   .store-cart,
+  .store-account-wrap,
   .store-account-button {
-    width: 28px;
-    flex-basis: 28px;
-  }
-
-  .store-search,
-  .store-header-actions .store-search {
-    width: 28px;
-    min-width: 28px;
-    flex-basis: 28px;
-  }
-
-  .store-search-toggle {
-    width: 28px;
-    flex-basis: 28px;
+    width: 25px;
+    min-width: 25px;
+    flex-basis: 25px;
   }
 }
