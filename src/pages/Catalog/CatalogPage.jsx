@@ -213,24 +213,35 @@ export default function CatalogPage({ mode = "products" }) {
       )}
 
       {/* Dedicated Shop All Banner */}
-      {showShopAllNavigation &&
-        (data.shopAllBannerDesktop || data.shopAllBannerMobile) && (
-          <section className="shop-all-hero" aria-label="Shop All banner">
-            <picture>
-              {data.shopAllBannerMobile && (
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={data.shopAllBannerMobile}
-                />
-              )}
-              <img
-                src={data.shopAllBannerDesktop || data.shopAllBannerMobile}
-                alt="Shop All collection"
-                className="shop-all-hero-image"
-              />
-            </picture>
-          </section>
+{showShopAllNavigation &&
+  (data.shopAllBannerDesktop || data.shopAllBannerMobile) && (
+    <section className="shop-all-hero" aria-label="Shop All banner">
+      <picture className="shop-all-hero-picture">
+        {data.shopAllBannerMobile && (
+          <source
+            media="(max-width: 767px)"
+            srcSet={data.shopAllBannerMobile}
+          />
         )}
+
+        <img
+          src={data.shopAllBannerDesktop || data.shopAllBannerMobile}
+          alt="Shop All collection"
+          className="shop-all-hero-image"
+        />
+      </picture>
+
+      <div className="shop-all-hero-overlay" />
+
+      <div className="shop-all-hero-content">
+        <span className="shop-all-hero-eyebrow">SHEIN COLLECTION</span>
+        <h1>Shop All</h1>
+        <p>
+          Find your next favourite pieces from the SHEIN collection.
+        </p>
+      </div>
+    </section>
+  )}
 
       {/* Regular Page Heading */}
       {!showCategoryBanner && !(mode === "products" && filter === "new-arrivals") && (
