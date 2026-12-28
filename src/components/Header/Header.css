@@ -283,121 +283,6 @@
 
 }
 
-/* ========================================
-   MOBILE LAYOUT
-   Row 1: Logo | Search | Cart | Account
-   Row 2: Navigation
-======================================== */
-
-@media (max-width: 600px) {
-
-  .store-announcement {
-    font-size: 9px;
-    padding: 8px 10px;
-  }
-
-  .store-header {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: space-between;
-    align-items: center;
-    height: auto !important;
-    min-height: 0;
-    padding: 10px 12px;
-    gap: 0;
-    row-gap: 10px;
-  }
-
-  /* Brand */
-  .store-logo {
-    order: 1 !important;
-    flex: 0 0 auto !important;
-    min-width: 0;
-    max-width: 100%;
-    font-size: 14px;
-    letter-spacing: -.4px;
-  }
-
-  .store-logo img {
-    max-width: 58px;
-    max-height: 38px;
-  }
-
-  /* Search + Cart + Account */
-  .store-header-actions {
-    order: 2 !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    justify-content: flex-end;
-    width: fit-content !important;
-    max-width: calc(100% - 85px);
-    flex: 0 0 auto !important;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-  }
-
-  .store-search {
-    gap: 3px;
-    padding: 5px 0;
-  }
-
-  .store-search span {
-    font-size: 17px;
-  }
-
-  .store-search input {
-    width: clamp(45px, 10vw, 70px);
-    font-size: 10px;
-  }
-
-  .store-cart {
-    width: 32px;
-    height: 32px;
-    padding: 4px;
-  }
-
-  .store-cart svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .store-account-button {
-    width: 30px;
-    height: 30px;
-  }
-
-  .store-account-button svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  /* Navigation - Second Row */
-  .store-header nav {
-    order: 3 !important;
-    flex: 0 0 100% !important;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(12px, 4vw, 20px);
-    border-top: 1px solid #eee;
-    padding-top: 10px;
-    min-width: 0;
-  }
-
-  .store-header nav a {
-    font-size: 11px;
-  }
-}
-
-
-
-
-
-
-
 /* Cart badge - shared across all storefront pages */
 
 .store-header .store-header-actions .store-cart {
@@ -431,12 +316,14 @@
 }
 
 
+
+
 /* ========================================
-   MOBILE SINGLE-ROW HEADER
+   SEARCH BUTTON
 ======================================== */
 
 .store-search-toggle {
-  display: none;
+  display: flex;
   width: 34px;
   height: 34px;
   flex: 0 0 34px;
@@ -450,73 +337,124 @@
   cursor: pointer;
 }
 
-.store-search-toggle:hover { background: #f3f1f6; }
+.store-search-toggle:hover {
+  background: #f3f1f6;
+}
+
 .store-search-toggle svg {
+  display: block;
   width: 20px;
   height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.store-search-input { display: block; }
+
+.store-search-input {
+  display: block;
+}
+
+/* ========================================
+   MOBILE SINGLE-ROW HEADER
+======================================== */
 
 @media (max-width: 600px) {
+  .store-announcement {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+
   .store-header {
+    box-sizing: border-box;
+    display: flex !important;
     flex-wrap: nowrap !important;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
     height: 58px !important;
     min-height: 58px;
-    padding: 0 9px;
-    gap: 5px;
+    padding: 0 10px;
+    gap: 7px;
     overflow: visible;
   }
 
   .store-logo {
     order: 1 !important;
-    flex: 0 1 auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto !important;
+    width: auto;
     min-width: 0;
-    max-width: 56px;
-    font-size: 12px;
-    letter-spacing: -.45px;
-    overflow: hidden;
+    max-width: none;
+    overflow: visible;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: -.35px;
   }
-  .store-logo img { display: block; max-width: 52px; max-height: 34px; }
+
+  .store-logo strong {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .store-logo img {
+    display: block;
+    width: auto;
+    max-width: 54px;
+    max-height: 34px;
+    object-fit: contain;
+  }
 
   .store-header nav {
     order: 2 !important;
+    display: flex !important;
     flex: 1 1 auto !important;
+    align-items: center;
+    justify-content: center;
     width: auto;
     min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(5px, 1.8vw, 11px);
-    padding: 0;
-    border: 0;
+    gap: clamp(6px, 2vw, 11px);
+    padding: 0 !important;
+    margin: 0;
+    border: 0 !important;
     white-space: nowrap;
     overflow: visible;
   }
-  .store-header nav a { font-size: clamp(8px, 2.6vw, 10px); letter-spacing: -.2px; }
-  .store-header nav .store-contact-link { display: none !important; }
+
+  .store-header nav a {
+    flex: 0 0 auto;
+    font-size: clamp(9px, 2.65vw, 11px);
+    line-height: 1;
+    letter-spacing: -.2px;
+  }
+
+  .store-header nav .store-contact-link {
+    display: none !important;
+  }
 
   .store-header-actions {
     order: 3 !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: none;
     display: flex !important;
+    flex: 0 0 auto !important;
     align-items: center;
     justify-content: flex-end;
+    width: auto !important;
+    max-width: none;
+    min-width: 0;
     gap: 2px;
     margin: 0;
     padding: 0;
   }
 
-  .store-search {
+  /* Remove the old form underline that created stray horizontal lines. */
+  .store-header-actions .store-search {
     position: relative;
     display: flex;
+    flex: 0 0 30px;
     align-items: center;
     justify-content: center;
     width: 30px;
@@ -524,50 +462,128 @@
     max-width: none;
     margin: 0;
     padding: 0;
-    border: 0;
+    border: 0 !important;
+    background: transparent;
   }
+
   .store-search-toggle {
     display: flex;
-    width: 29px;
-    height: 32px;
-    flex: 0 0 29px;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 34px;
     padding: 5px;
   }
-  .store-search-toggle svg { width: 19px; height: 19px; }
-  .store-search-input { display: none; }
-  .store-search.is-open { position: static; }
+
+  .store-search-toggle svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .store-search-input {
+    display: none;
+  }
+
+  .store-header-actions .store-search.is-open {
+    position: relative;
+    flex-basis: 30px;
+    width: 30px;
+  }
+
   .store-search.is-open .store-search-input {
     position: absolute;
     display: block;
-    top: calc(100% + 11px);
-    right: 0;
+    top: calc(100% + 10px);
+    right: -4px;
     z-index: 1500;
-    width: min(260px, calc(100vw - 24px));
-    height: 43px;
+    box-sizing: border-box;
+    width: min(270px, calc(100vw - 24px));
+    height: 44px;
     padding: 0 14px;
     border: 1px solid #e8e5ec;
-    border-radius: 8px;
+    border-radius: 9px;
     outline: none;
     background: #fff;
     color: #25232d;
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     box-shadow: 0 10px 28px rgba(30, 24, 44, .13);
   }
-  .store-search.is-open .store-search-input:focus { border-color: var(--store-accent, #7055e8); }
 
-  .store-cart { width: 29px; height: 32px; padding: 4px; }
-  .store-cart svg { width: 19px; height: 19px; }
-  .store-account-button { width: 29px; height: 32px; }
-  .store-account-button svg { width: 18px; height: 18px; }
-  .store-account-menu { top: calc(100% + 8px); right: 0; min-width: 155px; }
+  .store-search.is-open .store-search-input:focus {
+    border-color: #bdb5ce;
+  }
+
+  .store-cart {
+    flex: 0 0 31px;
+    width: 31px;
+    height: 34px;
+    padding: 4px;
+  }
+
+  .store-cart svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .store-account-wrap {
+    flex: 0 0 auto;
+  }
+
+  .store-account-button {
+    width: 31px;
+    height: 34px;
+  }
+
+  .store-account-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .store-account-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 155px;
+  }
 }
 
 @media (max-width: 360px) {
-  .store-header { padding-left: 7px; padding-right: 7px; gap: 3px; }
-  .store-logo { max-width: 48px; }
-  .store-logo img { max-width: 46px; }
-  .store-header nav { gap: 5px; }
-  .store-header nav a { font-size: 8px; }
-  .store-header-actions { gap: 0; }
+  .store-header {
+    padding-right: 7px;
+    padding-left: 7px;
+    gap: 4px;
+  }
+
+  .store-logo {
+    font-size: 12px;
+  }
+
+  .store-header nav {
+    gap: 5px;
+  }
+
+  .store-header nav a {
+    font-size: 8.5px;
+  }
+
+  .store-header-actions {
+    gap: 0;
+  }
+
+  .store-cart,
+  .store-account-button {
+    width: 28px;
+    flex-basis: 28px;
+  }
+
+  .store-search,
+  .store-header-actions .store-search {
+    width: 28px;
+    min-width: 28px;
+    flex-basis: 28px;
+  }
+
+  .store-search-toggle {
+    width: 28px;
+    flex-basis: 28px;
+  }
 }
