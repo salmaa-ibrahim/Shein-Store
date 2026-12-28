@@ -1,0 +1,22 @@
+.product-price-display {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.product-price-current {
+  color: inherit;
+  font-weight: 700;
+}
+.product-price-original {
+  color: #888;
+  font-size: .88em;
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.product-badge.badge-sale,
+.badge-sale {
+  background: #ffe8e8 !important;
+  color: #d73535 !important;
+}

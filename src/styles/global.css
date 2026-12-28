@@ -1,0 +1,229 @@
+:root {
+  --container-width: 100%;
+  --bg: #fff;
+  --fg: #111;
+}
+* {
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+body {
+  margin: 0;
+  /* background: linear-gradient(135deg, #ffffff 0%, #8d8b8d 100%); */
+  /* background: linear-gradient(90deg, #ffffff 0%, #e5a2e7 100%); */
+  /* background: linear-gradient(90deg, #ffffff 0%, #d4d1d4 100%); */
+  /* background: linear-gradient(100deg, #ffffff 0%, #9e989e 100%); */
+  /* width: 100%; */
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+/* .container {
+  padding: 20px;
+} */
+.btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #111;
+  background: transparent;
+  cursor: pointer;
+}
+.btn.primary {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+
+/* ========================================
+   STOREFRONT MONOCHROME THEME
+   White, black and neutral grays only.
+======================================== */
+.App,
+.App .storefront {
+  --store-accent: #111111 !important;
+  --store-ink: #111111;
+  --store-muted: #777777;
+  --store-line: #e5e5e5;
+  --store-soft: #f5f5f5;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.App .store-primary-button,
+.App .store-newsletter button,
+.App .store-cart-count,
+.App .store-header .store-cart-count,
+.App .checkout-submit,
+.App .product-detail-button.primary,
+.App .complete-look-footer > button {
+  background: #111111 !important;
+  border-color: #111111 !important;
+  color: #ffffff !important;
+}
+
+.App .store-primary-button:hover,
+.App .store-newsletter button:hover,
+.App .checkout-submit:hover,
+.App .product-detail-button.primary:hover,
+.App .complete-look-footer > button:hover:not(:disabled) {
+  background: #3a3a3a !important;
+  border-color: #3a3a3a !important;
+}
+
+.App .store-eyebrow,
+.App .related-eyebrow,
+.App .complete-look-eyebrow,
+.App .product-category,
+.App .shop-product-category,
+.App .store-header nav a:hover,
+.App .store-header nav a.active,
+.App .accordion-trigger:hover {
+  color: #555555 !important;
+}
+
+.App .store-hero,
+.App .store-promo,
+.App .store-newsletter,
+.App .store-benefits,
+.App .store-category-image,
+.App .store-product-image,
+.App .shop-product-image,
+.App .main-image,
+.App .complete-look-image,
+.App .complete-look-item-image,
+.App .related-empty {
+  background-color: #f2f2f2;
+}
+
+.App .store-hero:not(.has-image),
+.App .store-promo:not([style*=background-image]) {
+  background-image: linear-gradient(120deg, #f4f4f4, #e7e7e7) !important;
+}
+
+.App .badge-new,
+.App .badge-bestSeller,
+.App .badge-sale,
+.App .badge-outOfStock,
+.App .product-badge {
+  background: #e8e8e8 !important;
+  color: #222222 !important;
+}
+
+.App .In-Stock,
+.App .Out-of-Stock,
+.App .Sale,
+.App .is-added,
+.App .shop-product-bottom button.is-added {
+  color: #333333 !important;
+}
+
+.App .product-detail-button.secondary,
+.App .related-list .shop-product-bottom button,
+.App .store-light-button {
+  border-color: #222222 !important;
+  color: #222222 !important;
+  background: #ffffff !important;
+}
+
+.App .product-detail-button.secondary:hover,
+.App .related-list .shop-product-bottom button:hover:not(:disabled),
+.App .store-light-button:hover {
+  background: #222222 !important;
+  color: #ffffff !important;
+}
+
+.App .complete-look-plus {
+  background: #eeeeee !important;
+  color: #222222 !important;
+}
+
+.App .complete-look-size-list button.selected {
+  background: #222222 !important;
+  border-color: #222222 !important;
+  color: #ffffff !important;
+}
+
+.App .complete-look-checkbox input:checked + span {
+  background: #222222 !important;
+  border-color: #222222 !important;
+}
+
+.App .complete-look-swatches button.selected,
+.App .thumbnail.active,
+.App .product-detail-color.selected {
+  border-color: #222222 !important;
+}
+
+/* Checkout accent colors also follow the neutral storefront palette. */
+.App .checkout-page .checkout-eyebrow,
+.App .checkout-page .checkout-price-row strong,
+.App .checkout-page .checkout-grand-total,
+.App .checkout-page .instapay-number,
+.App .checkout-page .payment-method-option:has(input:checked) {
+  color: #222222 !important;
+}
+
+.App .checkout-page .payment-method-option:has(input:checked),
+.App .checkout-page .payment-method-option:has(input:checked) input,
+.App .checkout-page input:focus,
+.App .checkout-page select:focus,
+.App .checkout-page textarea:focus {
+  border-color: #555555 !important;
+  accent-color: #222222 !important;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .06) !important;
+}
+
+.App .checkout-page .checkout-submit {
+  background-color: #222222 !important;
+}
+
+.App .checkout-page .payment-method-option:has(input:checked) {
+  background-color: #f1f1f1 !important;
+  color: #222222 !important;
+}
+
+.App .checkout-page .checkout-success,
+.App .checkout-page .checkout-error,
+.App .checkout-page .instapay-warning {
+  background: #f2f2f2 !important;
+  border-color: #dddddd !important;
+  color: #333333 !important;
+}
+
+.App .whatsapp-btn-layout,
+.App .floating-whatsapp {
+  background: #222222 !important;
+  color: #ffffff !important;
+}
+
+.App .product-card .badge-new,
+.App .product-card .badge-bestSeller,
+.App .product-card .badge-sale,
+.App .product-card .badge-outOfStock,
+.App .catalog-product-image .badge-new,
+.App .catalog-product-image .badge-bestSeller,
+.App .catalog-product-image .badge-sale,
+.App .catalog-product-image .badge-outOfStock,
+.App .shop-product-image .badge-new,
+.App .shop-product-image .badge-bestSeller,
+.App .shop-product-image .badge-sale,
+.App .shop-product-image .badge-outOfStock {
+  background: #e8e8e8 !important;
+  color: #222222 !important;
+}
+
+.App .product-card .btn.is-added,
+.App .product-card .whatsapp-btn-layout,
+.App .floating-whatsapp {
+  background: #222222 !important;
+  border-color: #222222 !important;
+  color: #ffffff !important;
+}
+
+.App .storefront .store-section-heading a,
+.App .storefront .store-category > div:last-child span,
+.App .storefront .store-product-colors,
+.App .storefront .store-product-colors small {
+  color: #666666 !important;
+}
