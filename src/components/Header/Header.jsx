@@ -15,6 +15,7 @@ export default function Header() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { getCartItemsCount } = useCart();
   const navigate = useNavigate();
 
@@ -33,6 +34,7 @@ export default function Header() {
     event.preventDefault();
     const value = query.trim();
     navigate(value ? `/products?search=${encodeURIComponent(value)}` : '/products');
+    setIsSearchOpen(false);
   };
 
   return <>
@@ -48,13 +50,25 @@ export default function Header() {
   </Link>
 
   <div className="store-header-actions">
-    <form className="store-search" onSubmit={submitSearch}>
-      <span aria-hidden="true">⌕</span>
+    <form className={`store-search ${isSearchOpen ? 'is-open' : ''}`} onSubmit={submitSearch}>
+      <button
+        type="button"
+        className="store-search-toggle"
+        aria-label={isSearchOpen ? 'Close search' : 'Open search'}
+        aria-expanded={isSearchOpen}
+        onClick={() => setIsSearchOpen(value => !value)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+      </button>
       <input
         value={query}
         onChange={e => setQuery(e.target.value)}
         placeholder="Search styles, bags, shoes..."
         aria-label="Search products"
+        className="store-search-input"
       />
     </form>
 
@@ -106,7 +120,7 @@ export default function Header() {
     <NavLink to="/" end>Home</NavLink>
     <NavLink to="/products">Shop all</NavLink>
     <NavLink to="/categories">Categories</NavLink>
-    <a href="/#footer">Contact</a>
+    <a className="store-contact-link" href="/#footer">Contact</a>
   </nav>
 </header>
 
