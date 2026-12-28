@@ -514,3 +514,108 @@ height: clamp(300px, 35vw, 460px);  margin-left: calc(50% - 50vw);
   .new-arrivals-hero-content h1 { font-size: clamp(34px, 9vw, 52px); letter-spacing: -1px; margin-bottom: 10px; }
   .new-arrivals-hero-content p { font-size: 13px; line-height: 1.7; max-width: 100%; }
 }
+
+/* Shop All Category Navigation */
+.shop-all-category-nav {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
+  margin: 0 auto 35px;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shop-all-category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.shop-all-category-item {
+  flex: 0 0 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.shop-all-category-image {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f3f3f3;
+  border: 1px solid #eee;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.shop-all-category-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.shop-all-category-all {
+  color: #292730;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.shop-all-category-fallback {
+  font-size: 20px;
+  font-weight: 600;
+  color: #777;
+}
+
+.shop-all-category-name {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-all-category-item.is-active .shop-all-category-image {
+  border: 2px solid #25232d;
+}
+
+.shop-all-category-item:hover .shop-all-category-image {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 650px) {
+  .shop-all-category-nav {
+    justify-content: flex-start;
+    gap: 16px;
+    margin-bottom: 25px;
+    padding: 8px 0;
+  }
+
+  .shop-all-category-item {
+    flex-basis: 66px;
+  }
+
+  .shop-all-category-image {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .shop-all-category-name {
+    font-size: 10px;
+  }
+}
