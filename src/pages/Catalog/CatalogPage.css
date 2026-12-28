@@ -536,13 +536,13 @@ height: clamp(300px, 35vw, 460px);  margin-left: calc(50% - 50vw);
   }
 
   .shop-all-category-item {
-    flex-basis: 88px;
+    flex-basis: 60px;
     gap: 8px;
   }
 
   .shop-all-category-image {
-    width: 78px;
-    height: 78px;
+    width: 55px;
+    height: 55px;
   }
 
   .shop-all-category-name {
